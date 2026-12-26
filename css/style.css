@@ -1,0 +1,127 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1f2a44;
+  --muted: #5a6478;
+  --accent: #3b6ef0;
+  --accent-2: #1fbf8f;
+  --danger: #e05252;
+  --border: #e3e7f0;
+  --shadow: 0 6px 20px rgba(31,42,68,0.08);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  background: linear-gradient(135deg, #1f2a44, #3b6ef0);
+  color: #fff;
+  padding: 20px 16px;
+}
+.topbar-inner { max-width: 900px; margin: 0 auto; }
+.topbar h1 { margin: 0; font-size: 1.6rem; }
+.tagline { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
+.container { max-width: 900px; margin: 0 auto; padding: 16px; }
+.screen { display: none; }
+.screen.active { display: block; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  margin: 8px 0;
+}
+.btn {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.05s, background 0.15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.small { padding: 7px 12px; font-size: 0.85rem; margin-top: 0; }
+.btn.danger { color: var(--danger); border-color: var(--danger); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.room-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.room-code-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.room-code { font-size: 1.6rem; font-weight: 700; letter-spacing: 3px; }
+.link-box { word-break: break-all; margin-bottom: 10px; padding: 0 4px; }
+.status-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+.timer-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.timer-display { font-size: 4rem; font-weight: 700; letter-spacing: 2px; }
+.timer-sub { color: var(--muted); margin-bottom: 14px; }
+.timer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; }
+.leaderboard { width: 100%; border-collapse: collapse; }
+.leaderboard th, .leaderboard td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.leaderboard th { color: var(--muted); font-weight: 600; }
+.leaderboard tr.me { background: #eef3ff; }
+.state-focused { color: var(--accent-2); font-weight: 600; }
+.state-distracted { color: var(--danger); font-weight: 600; }
+.history { list-style: none; padding: 0; margin: 0; }
+.history li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  background: #fff; border-radius: var(--radius); padding: 22px; max-width: 420px; width: 100%; box-shadow: var(--shadow);
+}
+.footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px 16px; }
+.info ul { padding-left: 18px; }
+@media (max-width: 480px) {
+  .timer-display { font-size: 3rem; }
+  .room-code { font-size: 1.3rem; }
+}
