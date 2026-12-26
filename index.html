@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f2a44" />
+  <title>Studio Insieme — stanza di studio online</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Studio Insieme</h1>
+      <p class="tagline">Studia con gli amici, telefono da parte, classifica di chi resta concentrato.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="card">
+        <h2>Il tuo nome</h2>
+        <p class="muted">Scegli un nome da mostrare agli amici. Nessun account, nessuna email.</p>
+        <input id="name-input" type="text" maxlength="24" placeholder="Es. Matthias" autocomplete="off" />
+      </div>
+
+      <div class="card">
+        <h2>Crea una stanza</h2>
+        <p class="muted">Genera un codice breve e un link da inviare agli amici.</p>
+        <button id="btn-create" class="btn primary">Crea stanza</button>
+      </div>
+
+      <div class="card">
+        <h2>Entra in una stanza</h2>
+        <p class="muted">Incolla il codice o il link che ti hanno mandato.</p>
+        <input id="code-input" type="text" maxlength="40" placeholder="Codice o link stanza" autocomplete="off" />
+        <button id="btn-join" class="btn">Entra</button>
+      </div>
+
+      <div class="card info">
+        <h3>Come funziona</h3>
+        <ul>
+          <li>Sul <strong>stesso dispositivo</strong> e stesso browser: la sincronizzazione è immediata tramite BroadcastChannel, anche offline.</li>
+          <li>Tra <strong>dispositivi diversi</strong>: uso un servizio pubblico gratuito senza chiave (broker MQTT). Serve connessione internet. Non c'è nessun server da pagare e nessuna chiave nel codice.</li>
+          <li>I dati (nome, minuti, sessioni) restano solo sul tuo dispositivo (localStorage). Nessun dato personale viene raccolto.</li>
+          <li>Se esci dalla pagina o cambi scheda, vieni segnato come "distratto" e quel tempo non conta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROOM -->
+    <section id="screen-room" class="screen">
+      <div class="room-header">
+        <div>
+          <div class="room-code-label">Codice stanza</div>
+          <div id="room-code" class="room-code">------</div>
+        </div>
+        <button id="btn-copy-link" class="btn small">Copia link</button>
+        <button id="btn-leave" class="btn small danger">Esci</button>
+      </div>
+      <div id="link-box" class="link-box muted small"></div>
+
+      <div class="status-bar">
+        <span id="conn-status" class="badge">Connessione...</span>
+        <span id="focus-status" class="badge">Concentrato</span>
+        <span id="participants-count" class="badge">0 partecipanti</span>
+      </div>
+
+      <div class="timer-card">
+        <div id="timer-display" class="timer-display">25:00</div>
+        <div id="timer-sub" class="timer-sub">Pronto per iniziare</div>
+        <div class="timer-actions">
+          <button id="btn-start-25" class="btn primary">Avvia 25 min</button>
+          <button id="btn-start-50" class="btn primary">Avvia 50 min</button>
+        </div>
+        <p class="muted small">Chiunque può avviare una sessione se il timer è fermo. Uscire dalla pagina ferma il tuo accumulo di minuti.</p>
+      </div>
+
+      <div class="card">
+        <h2>Classifica della stanza</h2>
+        <div class="table-wrap">
+          <table class="leaderboard">
+            <thead>
+              <tr><th>#</th><th>Nome</th><th>Minuti</th><th>Sessioni</th><th>Stato</th></tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Il tuo storico (su questo dispositivo)</h3>
+        <div id="my-stats" class="muted small"></div>
+        <ul id="history-list" class="history"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUMMARY MODAL -->
+  <div id="modal-summary" class="modal hidden">
+    <div class="modal-card">
+      <h2>Sessione finita</h2>
+      <p id="summary-you"></p>
+      <p id="summary-group"></p>
+      <p id="summary-winner"></p>
+      <button id="btn-close-summary" class="btn primary">Chiudi</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Studio Insieme — progetto didattico per Matthias Dantone, Istituto Tecnico Buonarroti di Trento. Nessun account, nessuna chiave, nessun server a pagamento.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
